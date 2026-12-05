@@ -68,8 +68,8 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <div className="eyebrow"><Sparkles size={14}/> LE RENDEZ-VOUS DES PASSIONNÉS</div>
-            <h1>Vivez le loto<br/><span>autrement.</span></h1>
-            <p className="hero-lead">Entrez dans l'univers MATI-LOTO VIP et retrouvez votre communauté dans un espace privé réservé aux membres.</p>
+            <h1>Cap sur la<br/><span>victoire.</span></h1>
+            <p className="hero-lead">Rejoignez MATI-LOTO VIP : une communauté de passionnés, des animations et un seul état d’esprit — viser la victoire, avec passion et responsabilité.</p>
             <div className="hero-points"><span><CheckCircle2/> Communauté privée WhatsApp</span><span><ShieldCheck/> Paiement vérifié et sécurisé</span></div>
             <button className="join-button" onClick={() => { setStep(1); setNotice(""); document.getElementById("inscription")?.scrollIntoView({ behavior: "smooth" }); }}>
               <span className="join-icon"><Crown size={23}/></span><span>REJOINDRE LE VIP<small>Accès membre · 10 000 F CFA</small></span><ArrowRight className="join-arrow"/>
@@ -90,7 +90,7 @@ export default function Home() {
         <div className="section-heading"><span className="eyebrow dark">VOTRE ESPACE PRIVÉ</span><h2>Le VIP commence <em>ici.</em></h2><p>Une adhésion simple, un parcours clair et un accès réservé aux membres dont le paiement est confirmé.</p></div>
         <div className="benefit-grid">
           <article className="benefit-card"><div className="benefit-icon"><Users/></div><h3>Communauté privée</h3><p>Retrouvez les autres membres dans votre groupe WhatsApp privé.</p></article>
-          <article className="benefit-card"><div className="benefit-icon"><Trophy/></div><h3>Un espace dédié</h3><p>Un espace réservé aux personnes ayant finalisé leur adhésion.</p></article>
+          <article className="benefit-card"><div className="benefit-icon"><Trophy/></div><h3>Objectif victoire</h3><p>Gardez le cap, partagez la passion du loto et vivez chaque tirage avec enthousiasme. Aucun résultat n’est garanti.</p></article>
           <article className="benefit-card"><div className="benefit-icon"><ShieldCheck/></div><h3>Accès contrôlé</h3><p>Le lien du groupe est présenté uniquement après vérification du paiement.</p></article>
         </div>
       </section>
