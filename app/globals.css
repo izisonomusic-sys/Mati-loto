@@ -8,3 +8,29 @@ footer{background:#042719;color:#c1d1c6;padding:27px 0}.footer-inner{justify-con
 @keyframes goldPulse{0%,100%{box-shadow:0 0 0 5px #e7c34a1c,0 12px 35px #0005}50%{box-shadow:0 0 0 10px #e7c34a12,0 12px 42px #0007}}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:0;padding-top:65px}.hero-copy{max-width:620px}.lotto-art{height:350px;margin-top:8px}.ball-large{left:22%;top:23%}.art-label{top:48%}.hero{min-height:auto}.ticker span:last-child{display:none}.benefits{padding-top:70px;padding-bottom:70px}.benefit-grid{gap:12px}.benefit-card{padding:21px 17px}}
 @media(max-width:560px){.wrap{width:min(100% - 34px,1160px)}.topbar{height:66px}.brand{font-size:14px}.brand-mark{width:34px;height:34px}.secure{font-size:8px;letter-spacing:1px}.hero-grid{padding-top:54px}.hero h1{font-size:57px}.hero-lead{font-size:14px}.hero-points{gap:12px;flex-direction:column}.join-button{width:100%;min-width:0}.lotto-art{height:300px;transform:scale(.94);margin:-3px -10px 0}.ball-large{width:112px;height:112px;font-size:35px}.ball-mid{width:84px;height:84px;font-size:23px}.ball-small{width:68px;height:68px}.ball-four{width:58px;height:58px}.ball-five{width:48px;height:48px}.art-label{min-width:180px;padding:14px 17px}.art-label span{font-size:23px}.ticker{font-size:8px;letter-spacing:1px}.ticker span:nth-of-type(2){display:none}.benefit-grid{grid-template-columns:1fr}.benefit-card{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:center}.benefit-icon{grid-row:span 2}.benefit-card h3{margin:0 0 4px}.benefit-card p{grid-column:2}.signup-section{padding:70px 0}.steps{padding:18px 15px;gap:5px}.step{gap:6px;font-size:10px;flex-direction:column;text-align:center}.step-number{width:31px;height:31px}.step-content{padding:28px 20px 30px}.step-content h3{font-size:25px}.fields.two{grid-template-columns:1fr;gap:0}.form-actions{align-items:stretch}.form-actions .primary-button{flex:1;padding:0 10px;font-size:10px}.footer-inner{flex-direction:column;align-items:flex-start}.footer-inner>span{line-height:1.5}}
+
+
+/* VIP registration section: deep emerald and gold atmosphere */
+.signup-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 15%,#1a754b 0,#0b4a30 35%,#052b1c 78%);padding:96px 0 108px}
+.signup-section:before,.signup-section:after{content:"";position:absolute;border:1px solid #e8c94a2b;border-radius:50%;pointer-events:none}
+.signup-section:before{width:560px;height:560px;right:-240px;top:-260px;box-shadow:0 0 0 35px #e8c94a0a,0 0 0 80px #e8c94a08}
+.signup-section:after{width:440px;height:440px;left:-260px;bottom:-260px;box-shadow:0 0 0 32px #ffffff08}
+.signup-wrap{position:relative;z-index:1}
+.signup-section .section-heading h2{color:#fff}
+.signup-section .section-heading p{color:#c5d9cc}
+.signup-section .eyebrow.dark{color:#f1d36c}
+.signup-card{background:linear-gradient(145deg,#fffdf5,#f3f0df);border:1px solid #e9cc65;border-radius:24px;box-shadow:0 25px 80px #00190f80,0 0 0 6px #e8c94a12}
+.signup-card .steps{background:linear-gradient(90deg,#f5f0d9,#fffdf5);border-bottom:1px solid #e9dfbd}
+.signup-card .step.active .step-number,.signup-card .step.done .step-number{background:linear-gradient(145deg,#16784a,#06472b);box-shadow:0 0 0 4px #1b79421a}
+.signup-card .step-content{background:linear-gradient(145deg,#fffef9,#f8f6e9)}
+.signup-card .form-emblem{background:linear-gradient(145deg,#fff0b2,#e4c65b);color:#6d5011;box-shadow:0 8px 22px #b38b2c24}
+.signup-card .primary-button{background:linear-gradient(110deg,#16794a,#06472b);box-shadow:0 8px 20px #06472b2a}
+.signup-card .price-line,.signup-card .payment-total{background:linear-gradient(100deg,#f9f3d9,#fffdf5);border-color:#e8d99e}
+.signup-card .payment-info{background:#e9f4e9;border:1px solid #d2e8d4}
+.payment-wait{display:flex;align-items:center;gap:13px;padding:15px;border-radius:12px;background:#fff6d8;border:1px solid #e8d18a;color:#795d16;margin-top:17px}
+.payment-wait strong,.payment-wait span{display:block}.payment-wait strong{font-size:13px}.payment-wait span{font-size:11px;line-height:1.5;margin-top:3px;color:#826f40}
+.spin{animation:spin 1s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.error-notice{display:flex;align-items:flex-start;gap:8px;background:#fff0ed;border-color:#f2c4b9;color:#923d2e}
+.error-notice svg{flex:none}
+.signup-card .under-card{color:#d8e9dc}
+@media(max-width:560px){.signup-section{padding:72px 0 80px}}
