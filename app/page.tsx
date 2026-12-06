@@ -12,7 +12,7 @@ const COUNTRIES = [
   { code: "CI", name: "Côte d’Ivoire", prefix: "+225" },
 ];
 const SUPABASE_FUNCTIONS = "https://fiiekkzsrkfjonizubzg.supabase.co/functions/v1";
-const PRICE = 10000;
+const PRICE = 5000;
 
 export default function Home() {
   const [step, setStep] = useState(0);
@@ -126,7 +126,7 @@ export default function Home() {
             <p className="hero-lead">Rejoignez MATI-LOTO VIP : une communauté de passionnés, des animations et un seul état d’esprit — viser la victoire, avec passion et responsabilité.</p>
             <div className="hero-points"><span><CheckCircle2/> Communauté privée WhatsApp</span><span><ShieldCheck/> Paiement vérifié et sécurisé</span></div>
             <button className="join-button" onClick={() => { setStep(1); setNotice(""); document.getElementById("inscription")?.scrollIntoView({ behavior: "smooth" }); }}>
-              <span className="join-icon"><Crown size={23}/></span><span>REJOINDRE LE VIP<small>Accès membre · 10 000 F CFA</small></span><ArrowRight className="join-arrow"/>
+              <span className="join-icon"><Crown size={23}/></span><span>REJOINDRE LE VIP<small>Accès membre · 5 000 F CFA</small></span><ArrowRight className="join-arrow"/>
             </button>
             <div className="hero-note"><LockKeyhole size={13}/> Inscription en 3 étapes · Accès après confirmation du paiement</div>
           </div>
@@ -150,19 +150,19 @@ export default function Home() {
       </section>
       <section className="signup-section" id="inscription">
         <div className="wrap signup-wrap">
-          <div className="section-heading"><span className="eyebrow dark">INSCRIPTION MEMBRE</span><h2>Rejoignez MATI-LOTO <em>VIP</em></h2><p>Choisissez votre pays et votre opérateur. Le tarif est de 10 000 FCFA au Togo, au Bénin et en Côte d’Ivoire.</p></div>
+          <div className="section-heading"><span className="eyebrow dark">INSCRIPTION MEMBRE</span><h2>Rejoignez MATI-LOTO <em>VIP</em></h2><p>Choisissez votre pays et votre opérateur. Le tarif est de 5 000 FCFA au Togo, au Bénin et en Côte d’Ivoire.</p></div>
           <div className="signup-card">
             <div className="steps">
               {[[ "01","Informations" ],[ "02","Paiement" ],[ "03","Accès VIP" ]].map(([num,label],i)=><div className={`step ${step===i+1?"active":step>i+1?"done":""}`} key={num}><div className="step-number">{step>i+1?<Check size={17}/>:num}</div><span>{label}</span></div>)}
             </div>
-            {step===0 && <div className="step-content welcome-step"><div className="form-emblem"><Crown size={29}/></div><span className="eyebrow dark">ACCÈS MEMBRE</span><h3>Votre aventure VIP commence ici.</h3><p>Préparez vos informations. L'inscription se fait en quelques instants.</p><div className="price-line"><span>Adhésion unique</span><strong>10 000 <small>F CFA</small></strong></div><button className="primary-button" onClick={()=>setStep(1)}>COMMENCER L'INSCRIPTION <ArrowRight size={17}/></button></div>}
+            {step===0 && <div className="step-content welcome-step"><div className="form-emblem"><Crown size={29}/></div><span className="eyebrow dark">ACCÈS MEMBRE</span><h3>Votre aventure VIP commence ici.</h3><p>Préparez vos informations. L'inscription se fait en quelques instants.</p><div className="price-line"><span>Adhésion unique</span><strong>5 000 <small>F CFA</small></strong></div><button className="primary-button" onClick={()=>setStep(1)}>COMMENCER L'INSCRIPTION <ArrowRight size={17}/></button></div>}
             {step===1 && <div className="step-content"><span className="eyebrow dark">ÉTAPE 1 SUR 3</span><h3>Vos informations</h3><p>Renseignez votre nom et votre prénom pour créer votre dossier membre.</p><div className="fields two"><label>Nom<input value={details.lastName} onChange={e=>update("lastName",e.target.value)} placeholder="Votre nom" autoComplete="family-name"/></label><label>Prénom<input value={details.firstName} onChange={e=>update("firstName",e.target.value)} placeholder="Votre prénom" autoComplete="given-name"/></label></div><div className="form-actions"><button className="back-button" onClick={()=>setStep(0)}><ChevronLeft size={17}/> Retour</button><button className="primary-button" disabled={!validIdentity} onClick={()=>{setStep(2);setNotice("");}}>CONTINUER <ArrowRight size={17}/></button></div></div>}
             {step===2 && <div className="step-content"><span className="eyebrow dark">ÉTAPE 2 SUR 3</span><h3>Finalisez votre adhésion</h3><p>Vos nom et prénom sont conservés. Sélectionnez votre pays, votre opérateur et le numéro qui reçoit votre argent Mobile Money.</p><div className="summary-row"><span>Nom du membre</span><strong>{details.firstName} {details.lastName}</strong></div>
               <div className="fields two"><label>Pays<select value={country} onChange={e=>{setCountry(e.target.value);setNotice("");}}>{COUNTRIES.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select></label><label>Opérateur / réseau<select value={network} onChange={e=>{setNetwork(e.target.value);setPrepaymentOtp("");}} disabled={catalogLoading||countryMethods.length===0}><option value="">Choisir un opérateur</option>{countryMethods.map(m=><option key={m.network_code} value={m.network_code}>{m.network_name}</option>)}</select></label></div>
               <label>Numéro Mobile Money<input value={details.paymentPhone} onChange={e=>update("paymentPhone",e.target.value)} placeholder={`${countryInfo.prefix} 90 00 00 00`} inputMode="tel" autoComplete="tel"/></label>
               <label>Adresse e-mail<input type="email" value={details.email} onChange={e=>update("email",e.target.value)} placeholder="exemple@email.com" autoComplete="email"/></label>
               {selectedMethod?.payin?.otp_required && <div className="otp-panel"><strong>Code OTP préalable requis</strong><p>{selectedMethod.payin.otp_instructions || "Obtenez le code auprès de votre opérateur, puis saisissez-le ici."}</p><label>Code OTP<input value={prepaymentOtp} onChange={e=>setPrepaymentOtp(e.target.value.replace(/\D/g,"").slice(0,8))} inputMode="numeric" placeholder="Code à 4 à 8 chiffres"/></label></div>}
-              <div className="payment-total"><span>Montant à régler</span><strong>10 000 F CFA</strong></div>
+              <div className="payment-total"><span>Montant à régler</span><strong>5 000 F CFA</strong></div>
               <div className="payment-info"><Wallet size={19}/><span>Paiement Mobile Money via SasPay. La demande sera envoyée au numéro indiqué ci-dessus. L'accès WhatsApp sera débloqué uniquement après confirmation effective du paiement.</span></div>
               {catalogLoading && <div className="notice"><LoaderCircle className="spin" size={16}/> Chargement des opérateurs disponibles…</div>}
               {!catalogLoading && catalogError && <div className="notice error-notice"><AlertCircle size={17}/>{catalogError}</div>}
@@ -171,7 +171,7 @@ export default function Home() {
               {notice && <div className={`notice ${paymentStatus==="failed"||paymentStatus==="idle"?"error-notice":""}`}>{paymentStatus==="failed"||paymentStatus==="idle"?<AlertCircle size={17}/>:null}{notice}</div>}
               <div className="form-actions"><button className="back-button" disabled={busy||paymentStatus==="pending"} onClick={()=>{setStep(1);setNotice("");}}><ChevronLeft size={17}/> Retour</button><button className="primary-button" onClick={startPayment} disabled={!canPay||busy||paymentStatus==="pending"||catalogLoading}>{busy?<><LoaderCircle className="spin" size={17}/> ENVOI…</>:paymentStatus==="failed"?"RÉESSAYER LE PAIEMENT":"EFFECTUER LE PAIEMENT"} <ArrowRight size={17}/></button></div>
             </div>}
-            {step===3 && paymentStatus==="paid" && <div className="step-content success-step"><div className="success-icon"><CheckCircle2 size={38}/></div><span className="eyebrow dark">ÉTAPE 3 SUR 3</span><h3>Paiement approuvé !</h3><p>Votre paiement de 10 000 F CFA a été confirmé par SasPay. Vous pouvez maintenant rejoindre le groupe WhatsApp MATI-LOTO VIP.</p>{whatsappUrl && <a className="primary-button whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={19}/> REJOINDRE LE GROUPE WHATSAPP</a>}<small className="muted">Votre adhésion est validée. Bienvenue dans MATI-LOTO VIP !</small></div>}
+            {step===3 && paymentStatus==="paid" && <div className="step-content success-step"><div className="success-icon"><CheckCircle2 size={38}/></div><span className="eyebrow dark">ÉTAPE 3 SUR 3</span><h3>Paiement approuvé !</h3><p>Votre paiement de 5 000 F CFA a été confirmé par SasPay. Vous pouvez maintenant rejoindre le groupe WhatsApp MATI-LOTO VIP.</p>{whatsappUrl && <a className="primary-button whatsapp-button" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={19}/> REJOINDRE LE GROUPE WHATSAPP</a>}<small className="muted">Votre adhésion est validée. Bienvenue dans MATI-LOTO VIP !</small></div>}
           </div>
           <div className="under-card"><LockKeyhole size={14}/> Vos informations sont utilisées uniquement pour traiter votre adhésion.</div>
         </div>
